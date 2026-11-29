@@ -3,7 +3,8 @@
 ## Notes: Named, iconed talent specs at the Goblin Brainwashing Device, with an action bar profile for each
 ## Author: Fostercare5988
 ## X-Maintainer: Fostercare5988
-## Version: 1.0.0
+## Version: 1.0.1
+## IconTexture: Interface\AddOns\Brainwasher\media\Brainwasher-Icon
 ## OptionalDeps: ActionBars
 ## SavedVariablesPerCharacter: BrainwasherDB
 ## LoadSavedVariablesFirst: 1

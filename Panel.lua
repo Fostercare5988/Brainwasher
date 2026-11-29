@@ -205,6 +205,12 @@ function ns.Show()
         panel.reset = Button(panel, "Reset talents", 140, ns.Reset)
         panel.reset:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 4, 0)
         Button(panel, "Show original", 140, function() panel:Hide() end):SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -4, 0)
+        -- Our icon over the window's round portrait (GossipFrame.xml, GossipFramePortrait 60 x 60)
+        -- while the rows show; Show original brings the device's own back with the panel's hiding.
+        panel.icon = panel:CreateTexture(nil, "OVERLAY")
+        panel.icon:SetSize(60, 60)
+        panel.icon:SetPoint("CENTER", GossipFramePortrait, "CENTER", 0, 0)
+        panel.icon:SetTexture("Interface\\AddOns\\Brainwasher\\media\\Brainwasher-Icon") -- two arrows chasing round: two specs
     end
     GossipGreetingScrollFrame:Hide()
     panel:Show()

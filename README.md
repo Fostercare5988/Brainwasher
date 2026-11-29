@@ -24,6 +24,6 @@ Brainwasher sleeps away from the device: it listens to two events and runs no ti
 
 ## Notes
 
-There is no settings page and no slash command. Names, icons, profiles and saved talents are kept per character (`BrainwasherDB`).
+While the spec rows show, Brainwasher's icon (two arrows chasing each other round) sits on the window's portrait. There is no settings page and no slash command. Names, icons, profiles and saved talents are kept per character (`BrainwasherDB`).
 
 The device is known by its menu texts (`Save 1st Specialization.`, `Activate 1st Specialization  (41/10/0)`, `Buy 4th Specialization tab for 200 gold.`, `Reset my talents. (1g0s0c)`), read in play on OctoWoW. The client has no talent-group API here, and nothing says when the server's swap is over, so those two jobs are small functions marked `GAP` in `Device.lua`.
