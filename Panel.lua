@@ -19,7 +19,7 @@ end
 local function Text(parent, font, width)
     local text = parent:CreateFontString(nil, "OVERLAY", font)
     text:SetWidth(width)
-    text:SetMaxLines(1) -- ends in "..." when too wide (API.md, fontstring:SetMaxLines)
+    text:SetMaxLines(1) -- ends in "..." when too wide (Frame.md, fontstring:SetMaxLines)
     text:SetJustifyH("LEFT")
     return text
 end
@@ -106,7 +106,7 @@ local function Pick(slot)
     picker:Show()
 end
 
--- The Edit menu (API.md, Menus and dropdowns): Rename, Icon, and the action bars as radio entries.
+-- The Edit menu (XMLUtil.md, Menus and dropdowns): Rename, Icon, and the action bars as radio entries.
 local function Edit(button, slot)
     MenuUtil.CreateContextMenu(button, function(_, root)
         root:CreateTitle(ns.Name(slot))
