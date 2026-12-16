@@ -126,7 +126,7 @@ local function Confirm(which, a1, a2, action) StaticPopup_Show(which, a1, a2, { 
 -- The stock edit-box popup (FrameXML StaticPopup.lua NAME_CHAT): `this` is the Accept
 -- button or the edit box; its parent is the dialog.
 local function Rename(data)
-    local name = _G[this:GetParent():GetName() .. "EditBox"]:GetText()
+    local name = _G[this:GetParent():GetName() .. "EditBox"]:GetText() -- vanillaforge-ignore: this-global (StaticPopup passes only data)
     if data[1] == session and ns.menu and name ~= "" then
         ns.Rec(data[2]).name = name
         ns.Refresh()
@@ -136,11 +136,11 @@ StaticPopupDialogs.BRAINWASHER_RENAME = {
     text = "Name this spec:", button1 = ACCEPT, button2 = CANCEL, hasEditBox = 1, maxLetters = 20,
     timeout = 0, whileDead = 1, hideOnEscape = 1, OnAccept = Rename,
     OnShow = function(data)
-        _G[this:GetName() .. "EditBox"]:SetText(ns.Name(data[2]))
-        _G[this:GetName() .. "EditBox"]:HighlightText()
+        _G[this:GetName() .. "EditBox"]:SetText(ns.Name(data[2])) -- vanillaforge-ignore: this-global (StaticPopup passes only data)
+        _G[this:GetName() .. "EditBox"]:HighlightText() -- vanillaforge-ignore: this-global (StaticPopup passes only data)
     end,
-    EditBoxOnEnterPressed = function(data) Rename(data); this:GetParent():Hide() end,
-    EditBoxOnEscapePressed = function() this:GetParent():Hide() end,
+    EditBoxOnEnterPressed = function(data) Rename(data); this:GetParent():Hide() end, -- vanillaforge-ignore: this-global (StaticPopup passes only data)
+    EditBoxOnEscapePressed = function() this:GetParent():Hide() end, -- vanillaforge-ignore: this-global (StaticPopup passes only data)
 }
 
 function ns.AskName(slot) StaticPopup_Show("BRAINWASHER_RENAME", nil, nil, { session, slot }) end
