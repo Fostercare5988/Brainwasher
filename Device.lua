@@ -10,7 +10,7 @@ local POPUPS = { "BRAINWASHER_LOAD", "BRAINWASHER_SAVE", "BRAINWASHER_BUY", "BRA
 local frame = CreateFrame("Frame")
 local session, swap, token = 0 -- a popup of an older menu does nothing; the swap watched; its timer
 
-local function Print(text) DEFAULT_CHAT_FRAME:AddMessage("|cff00ff00Brainwasher:|r " .. text) end
+local function Print(text) DEFAULT_CHAT_FRAME:AddMessage("|cffff9e38Brainwasher:|r " .. text) end
 
 function ns.Rec(slot)
     BrainwasherDB[slot] = BrainwasherDB[slot] or {}
@@ -177,7 +177,7 @@ end
 
 local function Watch(slot, bars)
     local watch = { slot = slot, bars = bars, before = Build() }
-    swap = watch
+    swap, token = watch, (token or 0) + 1 -- an earlier swap's timer is not this one's (KP-47)
     for _, e in ipairs(SWAP_EVENTS) do frame:RegisterEvent(e) end
     if BrainwasherDB[slot] and BrainwasherDB[slot].build == watch.before then
         watch.changed = true -- it holds these talents already: nothing will change
